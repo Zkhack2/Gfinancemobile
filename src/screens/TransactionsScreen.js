@@ -27,7 +27,7 @@ export default function TransactionsScreen() {
       await apiClient.post('transactions/', data);
       fetchTransactions();
     } catch (error) {
-      console.error('Erreur lors de l'ajout', error);
+      console.error("Erreur lors de l'ajout", error);
       throw error;
     }
   };

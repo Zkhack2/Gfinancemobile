@@ -26,7 +26,7 @@ export default function DettesScreen() {
       await apiClient.post('dettes/', data);
       fetchDettes();
     } catch (error) {
-      console.error('Erreur lors de l'ajout', error);
+      console.error("Erreur lors de l'ajout", error);
       throw error;
     }
   };

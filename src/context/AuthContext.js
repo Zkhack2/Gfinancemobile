@@ -38,6 +38,7 @@ export const AuthProvider = ({ children }) => {
       // Pour l'instant on simule avec le username
       const userInfo = { username };
       await AsyncStorage.setItem('user_data', JSON.stringify(userInfo));
+      console.log('AuthContext - Login Success:', userInfo);
       setUser(userInfo);
       return { success: true };
     } catch (error) {

@@ -1,8 +1,9 @@
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-// NOTE: Remplacez par votre adresse IP locale pour le test sur appareil réel
-const BASE_URL = 'http://192.168.11.126:8000/api/'; 
+// Utilisez localhost (127.0.0.1) pour le test sur navigateur web
+// Remplacez par votre IP (ex: 192.168.11.126) pour le test sur téléphone
+const BASE_URL = 'http://127.0.0.1:8000/api/'; 
 
 const apiClient = axios.create({
   baseURL: BASE_URL,

@@ -33,7 +33,7 @@ const AddDetteModal = ({ visible, onClose, onSuccess }) => {
       onClose();
     } catch (error) {
       console.error(error);
-      alert('Erreur lors de l'ajout');
+      alert("Erreur lors de l'ajout");
     } finally {
       setLoading(false);
     }

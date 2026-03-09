@@ -1,4 +1,5 @@
 import React from 'react';
+import { Text } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createStackNavigator } from '@react-navigation/stack';
 import { theme } from '../theme';
@@ -24,21 +25,21 @@ const TabNavigator = () => {
           backgroundColor: theme.colors.surface,
           borderTopWidth: 0,
           elevation: 10,
-          shadowColor: '#000',
-          shadowOffset: { width: 0, height: -4 },
-          shadowOpacity: 0.2,
-          shadowRadius: 8,
           height: 65,
           paddingBottom: 10,
           paddingTop: 10,
         },
         tabBarActiveTintColor: theme.colors.primary,
         tabBarInactiveTintColor: theme.colors.textMuted,
-        tabBarLabelStyle: {
-          fontSize: 12,
-          fontWeight: '600',
-        },
-        },
+        // Rendu personnalisé du label pour contourner le bug fonts.medium sur Web
+        tabBarLabel: ({ focused, color }) => (
+          <Text style={{ color, fontSize: 12, fontWeight: focused ? '600' : '400' }}>
+            {route.name === 'Dashboard' ? 'Accueil' : 
+             route.name === 'Reports' ? 'Rapports' : 
+             route.name === 'Profile' ? 'Profil' : 
+             route.name}
+          </Text>
+        ),
         tabBarIcon: ({ color, size }) => {
           if (route.name === 'Dashboard') return <LayoutDashboard size={size} color={color} />;
           if (route.name === 'Transactions') return <ReceiptText size={size} color={color} />;

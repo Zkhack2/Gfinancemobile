@@ -28,7 +28,7 @@ const AddTransactionModal = ({ visible, onClose, onSuccess }) => {
       onClose();
     } catch (error) {
       console.error(error);
-      alert('Une erreur est survenue lors de l'ajout');
+      alert("Une erreur est survenue lors de l'ajout");
     } finally {
       setLoading(false);
     }

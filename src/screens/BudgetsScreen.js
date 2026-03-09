@@ -64,7 +64,7 @@ export default function BudgetsScreen() {
       setEditing(false);
       fetchBudgetData();
     } catch (error) {
-      alert('Erreur lors de l'enregistrement du budget');
+      alert("Erreur lors de l'enregistrement du budget");
     }
   };
 

@@ -3,13 +3,14 @@ import { StyleSheet, View, Text, TextInput, TouchableOpacity, KeyboardAvoidingVi
 import { LinearGradient } from 'expo-linear-gradient';
 import { useAuth } from '../context/AuthContext';
 import { theme } from '../theme';
-import { Shield, Mail, Lock, Loader2 } from 'lucide-react-native';
+import { Shield, Mail, Lock, Loader2, Eye, EyeOff } from 'lucide-react-native';
 
 export default function LoginScreen({ navigation }) {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const { login } = useAuth();
 
   const handleLogin = async () => {
@@ -36,7 +37,7 @@ export default function LoginScreen({ navigation }) {
             <View style={styles.logoContainer}>
               <Shield size={48} color={theme.colors.primary} />
             </View>
-            <Text style={styles.title}>Gestion Finance</Text>
+            <Text style={styles.title}>Djago</Text>
             <Text style={styles.subtitle}>Connectez-vous pour gérer vos finances</Text>
           </View>
 
@@ -63,8 +64,11 @@ export default function LoginScreen({ navigation }) {
                 placeholderTextColor={theme.colors.textMuted}
                 value={password}
                 onChangeText={setPassword}
-                secureTextEntry
+                secureTextEntry={!showPassword}
               />
+              <TouchableOpacity onPress={() => setShowPassword(!showPassword)} style={styles.eyeBtn}>
+                {showPassword ? <EyeOff size={18} color={theme.colors.textMuted} /> : <Eye size={18} color={theme.colors.textMuted} />}
+              </TouchableOpacity>
             </View>
 
             <TouchableOpacity style={styles.loginButton} onPress={handleLogin} disabled={isSubmitting}>
@@ -81,6 +85,8 @@ export default function LoginScreen({ navigation }) {
                 <Text style={[styles.footerText, styles.linkText]}> S'inscrire</Text>
               </TouchableOpacity>
             </View>
+
+            <Text style={styles.dexSignature}>Propulsé par Dex.co</Text>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -105,10 +111,12 @@ const styles = StyleSheet.create({
     width: 100,
     height: 100,
     borderRadius: 50,
-    backgroundColor: 'rgba(99, 102, 241, 0.1)',
+    backgroundColor: 'rgba(99, 102, 241, 0.15)',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: theme.spacing.md,
+    borderWidth: 1,
+    borderColor: 'rgba(99, 102, 241, 0.2)',
   },
   title: {
     fontSize: 28,
@@ -141,11 +149,16 @@ const styles = StyleSheet.create({
   inputIcon: {
     marginRight: theme.spacing.sm,
   },
+  eyeBtn: {
+    padding: 10,
+  },
   input: {
     flex: 1,
-    height: 50,
+    height: 52,
     color: theme.colors.text,
     fontSize: 16,
+    fontFamily: Platform.OS === 'web' ? 'Inter, system-ui, -apple-system, sans-serif' : 'System',
+    fontWeight: '500',
   },
   loginButton: {
     backgroundColor: theme.colors.primary,
@@ -182,5 +195,13 @@ const styles = StyleSheet.create({
   linkText: {
     color: theme.colors.primary,
     fontWeight: 'bold',
+  },
+  dexSignature: {
+    textAlign: 'center',
+    fontSize: 12,
+    color: theme.colors.textMuted,
+    marginTop: 24,
+    opacity: 0.6,
+    letterSpacing: 1,
   },
 });

@@ -30,6 +30,7 @@ const StatCard = ({ title, amount, icon: Icon, color, trend }) => (
 );
 
 export default function DashboardScreen() {
+  console.log('DashboardScreen - Render Started');
   const [data, setData] = useState({
     balance: 0,
     income: 0,

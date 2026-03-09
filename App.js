@@ -1,10 +1,11 @@
 import React from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, View, ActivityIndicator } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, DarkTheme } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import { AuthProvider, useAuth } from './src/context/AuthContext';
 import { theme } from './src/theme';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 // Écrans
 import LoginScreen from './src/screens/LoginScreen';
@@ -25,7 +26,26 @@ const Navigation = () => {
   }
 
   return (
-    <NavigationContainer theme={{ colors: { background: theme.colors.background } }}>
+    <NavigationContainer 
+      theme={{ 
+        ...DarkTheme,
+        colors: { 
+          ...DarkTheme.colors,
+          background: theme.colors.background, 
+          card: theme.colors.surface, 
+          text: theme.colors.text, 
+          primary: theme.colors.primary, 
+          notification: theme.colors.secondary,
+          border: 'rgba(255,255,255,0.1)'
+        },
+        fonts: {
+          regular: { fontFamily: 'System', fontWeight: '400' },
+          medium: { fontFamily: 'System', fontWeight: '500' },
+          bold: { fontFamily: 'System', fontWeight: '700' },
+          heavy: { fontFamily: 'System', fontWeight: '900' },
+        },
+      }}
+    >
       <Stack.Navigator screenOptions={{ headerShown: false }}>
         {!user ? (
           <>
@@ -42,10 +62,12 @@ const Navigation = () => {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <StatusBar style="light" />
-      <Navigation />
-    </AuthProvider>
+    <SafeAreaProvider>
+      <AuthProvider>
+        <StatusBar style="light" />
+        <Navigation />
+      </AuthProvider>
+    </SafeAreaProvider>
   );
 }
 
